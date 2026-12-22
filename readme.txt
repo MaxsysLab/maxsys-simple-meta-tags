@@ -1,9 +1,9 @@
 === Maxsys Hub - Simple Meta Tags ===
 Tags: meta tags, open graph, social sharing, twitter cards, seo
 Requires at least: 6.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.4.0
+Stable tag: 1.4.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -22,7 +22,7 @@ For each page the plugin prints:
 How the values are chosen:
 
 * On the home page, the site-wide values are used. If the home page is a static page with its own values, those win.
-* On a single page or post, its own values are used. Where one is missing, the plugin falls back to the page's title, the first 55 words of its content, and its featured image, then to the site-wide image.
+* On a single page or post, its own values are used. Where one is missing, the plugin falls back to the page's title, the first 55 words of its content (shortcodes left out), and its featured image, then to the site-wide image.
 
 The plugin does one job and has no other settings. It does not contact any outside service, and it stores nothing about your visitors.
 
@@ -33,7 +33,7 @@ The plugin does one job and has no other settings. It does not contact any outsi
 
 == Installation ==
 
-1. Upload the plugin folder to `/wp-content/plugins/`, or install it from the Plugins screen.
+1. Upload the plugin folder to `/wp-content/plugins/`, or add the plugin's ZIP under Plugins, Add New, Upload Plugin.
 2. Activate it on the Plugins screen.
 3. Go to Settings, then Simple Meta Tags, and set the site-wide title, description and image.
 4. Edit any page or post and fill in the "Custom Meta & Social Tags" box.
@@ -52,7 +52,18 @@ It prints its own description and social tags. If another plugin prints the same
 
 The site-wide settings are removed. The values saved on individual pages and posts are kept, so reinstalling the plugin brings them back.
 
+== Help and contributing ==
+
+Found a bug, have a question, or want to help? The code, the issues and the contributing guide are at https://github.com/MaxsysLab/maxsys-simple-meta-tags
+
+If you find a security problem, please tell us privately first: security@maxsys.org
+
 == Changelog ==
+
+= 1.4.1 =
+* Added a Remove image button to both image fields.
+* Shortcodes are left out of a description taken from a page's content.
+* Added links to the project for help and contributing.
 
 = 1.4.0 =
 * First public release.

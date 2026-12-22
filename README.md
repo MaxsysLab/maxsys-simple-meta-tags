@@ -10,8 +10,9 @@ stores nothing about your visitors.
 
 ## Start in a few minutes
 
-1. Copy this folder to `wp-content/plugins/maxsys-simple-meta-tags` and activate the
-   plugin.
+1. Download the ZIP from the Code button on GitHub, add it under Plugins, Add New,
+   Upload Plugin, and activate it. Or copy this folder to
+   `wp-content/plugins/maxsys-simple-meta-tags`.
 2. Open Settings, then Simple Meta Tags, and set the site-wide title, description and
    image.
 3. Edit any page or post and fill in the "Custom Meta & Social Tags" box: a title, a
@@ -35,8 +36,12 @@ already use an SEO plugin that prints the same tags, use one or the other, not b
 
 ## Where it stands
 
-Version 1.4.0. It needs WordPress 6.0 or newer and PHP 7.4 or newer, and we tested it
-on WordPress 7.1 with PHP 8.3.
+Version 1.4.1. It needs WordPress 6.0 or newer and PHP 7.4 or newer, and we tested it
+on WordPress 7.2 with PHP 8.3.
+
+## Questions and bugs
+
+Stuck, or found a bug? [Open an issue](https://github.com/MaxsysLab/maxsys-simple-meta-tags/issues).
 
 ## Development
 
