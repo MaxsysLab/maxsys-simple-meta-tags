@@ -1,8 +1,9 @@
 <?php
 /**
  * Plugin Name:       Maxsys Hub - Simple Meta Tags
+ * Plugin URI:        https://github.com/MaxsysLab/maxsys-simple-meta-tags
  * Description:       Adds a user-friendly interface to set custom meta and Open Graph tags on a per-page basis, with global fallbacks.
- * Version:           1.4.0
+ * Version:           1.4.1
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Maxsys Dev Team
@@ -19,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'MAXSYS_SIMPLE_META_TAGS_VERSION', '1.4.0' );
+define( 'MAXSYS_SIMPLE_META_TAGS_VERSION', '1.4.1' );
 
 // 1. Main function to output meta tags in the <head>
 // ===================================================
@@ -70,7 +71,7 @@ function maxsys_output_custom_meta_tags() {
 		// We are on a single post or page. Prioritize per-page settings.
 		$post_id    = get_the_ID();
 		$meta_title = get_post_meta( $post_id, '_maxsys_meta_title', true ) ?: get_the_title( $post_id ) . ' | ' . get_bloginfo( 'name' );
-		$meta_desc  = get_post_meta( $post_id, '_maxsys_meta_description', true ) ?: wp_trim_words( wp_strip_all_tags( get_the_content() ), 55, '...' );
+		$meta_desc  = get_post_meta( $post_id, '_maxsys_meta_description', true ) ?: wp_trim_words( wp_strip_all_tags( strip_shortcodes( get_the_content() ) ), 55, '...' );
 		$meta_image = get_post_meta( $post_id, '_maxsys_meta_image', true ) ?: ( has_post_thumbnail( $post_id ) ? get_the_post_thumbnail_url( $post_id, 'full' ) : $default_image );
 		$meta_url   = wp_get_canonical_url( $post_id );
 	}
@@ -160,6 +161,26 @@ function maxsys_meta_tags_sanitize_options( $input ) {
 	);
 }
 
+/**
+ * An image address field with its buttons and a preview, for the settings page and the box.
+ *
+ * @param string $id    The field's id.
+ * @param string $name  The field's name.
+ * @param string $value The saved image address, or an empty string.
+ * @param string $style The field's inline style.
+ */
+function maxsys_meta_tags_image_field( $id, $name, $value, $style = 'width: 100%; max-width: 500px;' ) {
+	echo '<div class="maxsys-meta-image-field">';
+	echo '<input type="text" id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '" value="' . esc_attr( $value ) . '" style="' . esc_attr( $style ) . '" readonly><br>';
+	echo '<button type="button" class="button maxsys-meta-upload-button" data-target-id="' . esc_attr( $id ) . '">' . esc_html__( 'Upload/Select Image', 'maxsys-simple-meta-tags' ) . '</button> ';
+	echo '<button type="button" class="button maxsys-meta-remove-button" data-target-id="' . esc_attr( $id ) . '" style="' . esc_attr( $value ? '' : 'display: none;' ) . '">' . esc_html__( 'Remove image', 'maxsys-simple-meta-tags' ) . '</button>';
+	echo '<div class="maxsys-meta-preview">';
+	if ( $value ) {
+		echo '<img src="' . esc_url( $value ) . '" alt="" style="max-width: 200px; height: auto; margin-top:10px;">';
+	}
+	echo '</div></div>';
+}
+
 function maxsys_meta_tags_field_render( $args ) {
 	$options = get_option( 'maxsys_meta_tags_options', array() );
 	$value   = $options[ $args['name'] ] ?? '';
@@ -171,11 +192,7 @@ function maxsys_meta_tags_field_render( $args ) {
 			echo '<p class="description">' . esc_html__( 'Keep under 160 characters for SEO.', 'maxsys-simple-meta-tags' ) . '</p>';
 			break;
 		case 'image':
-			echo '<div><input type="text" name="' . esc_attr( $name ) . '" id="image_url" value="' . esc_attr( $value ) . '" style="width: 100%; max-width: 500px;" readonly></div>';
-			echo '<button type="button" class="button maxsys-meta-upload-button" data-target-id="image_url">' . esc_html__( 'Upload/Select Image', 'maxsys-simple-meta-tags' ) . '</button>';
-			if ( $value ) {
-				echo '<p><img src="' . esc_url( $value ) . '" alt="" style="max-width: 200px; height: auto; margin-top:10px;"></p>';
-			}
+			maxsys_meta_tags_image_field( 'image_url', $name, $value );
 			echo '<p class="description">' . esc_html__( 'Recommended: 1200x630px JPG/PNG.', 'maxsys-simple-meta-tags' ) . '</p>';
 			break;
 		default:
@@ -213,11 +230,10 @@ function maxsys_meta_tags_meta_box_render( $post ) {
 		<label for="maxsys_meta_description"><strong><?php esc_html_e( 'Meta Description', 'maxsys-simple-meta-tags' ); ?></strong></label><br>
 		<textarea id="maxsys_meta_description" name="_maxsys_meta_description" rows="3" style="width: 100%;"><?php echo esc_textarea( get_post_meta( $post->ID, '_maxsys_meta_description', true ) ); ?></textarea>
 	</p>
-	<p>
+	<div style="margin: 1em 0;">
 		<label for="maxsys_meta_image"><strong><?php esc_html_e( 'Social Sharing Image (OG Image)', 'maxsys-simple-meta-tags' ); ?></strong></label><br>
-		<input type="text" id="maxsys_meta_image" name="_maxsys_meta_image" value="<?php echo esc_attr( get_post_meta( $post->ID, '_maxsys_meta_image', true ) ); ?>" style="width: 100%;" readonly>
-		<button type="button" class="button maxsys-meta-upload-button" data-target-id="maxsys_meta_image"><?php esc_html_e( 'Upload/Select Image', 'maxsys-simple-meta-tags' ); ?></button>
-	</p>
+		<?php maxsys_meta_tags_image_field( 'maxsys_meta_image', '_maxsys_meta_image', get_post_meta( $post->ID, '_maxsys_meta_image', true ), 'width: 100%;' ); ?>
+	</div>
 	<?php
 }
 
