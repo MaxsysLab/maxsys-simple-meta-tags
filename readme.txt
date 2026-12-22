@@ -22,7 +22,7 @@ For each page the plugin prints:
 How the values are chosen:
 
 * On the home page, the site-wide values are used. If the home page is a static page with its own values, those win.
-* On a single page or post, its own values are used. Where one is missing, the plugin falls back to the page's title, the first 55 words of its content (shortcodes left out), and its featured image, then to the site-wide image.
+* On a single page or post, its own values are used. Where one is missing, the plugin falls back to the page's title, the first 55 words of its content (shortcode tags left out), and its featured image, then to the site-wide image.
 
 The plugin does one job and has no other settings. It does not contact any outside service, and it stores nothing about your visitors.
 
@@ -33,7 +33,7 @@ The plugin does one job and has no other settings. It does not contact any outsi
 
 == Installation ==
 
-1. Upload the plugin folder to `/wp-content/plugins/`, or add the plugin's ZIP under Plugins, Add New, Upload Plugin.
+1. Upload the plugin's ZIP in WordPress under Plugins, Add New, Upload Plugin, or copy the plugin folder to `/wp-content/plugins/`. Updating a folder you copied there yourself? Replace that folder rather than uploading the ZIP, so you do not end up with two copies.
 2. Activate it on the Plugins screen.
 3. Go to Settings, then Simple Meta Tags, and set the site-wide title, description and image.
 4. Edit any page or post and fill in the "Custom Meta & Social Tags" box.
@@ -62,7 +62,7 @@ If you find a security problem, please tell us privately first: security@maxsys.
 
 = 1.4.1 =
 * Added a Remove image button to both image fields.
-* Shortcodes are left out of a description taken from a page's content.
+* A description taken from a page's content leaves out shortcode tags and keeps the words between them.
 * Added links to the project for help and contributing.
 
 = 1.4.0 =
