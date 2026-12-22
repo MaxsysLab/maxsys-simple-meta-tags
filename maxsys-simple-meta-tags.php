@@ -22,6 +22,26 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 define( 'MAXSYS_SIMPLE_META_TAGS_VERSION', '1.4.1' );
 
+/**
+ * A page's content without its shortcode tags. The words between an opening and a closing tag
+ * stay, so a page laid out with a page builder still describes itself.
+ *
+ * @param string $content The page's content.
+ * @return string
+ */
+function maxsys_meta_tags_remove_shortcode_tags( $content ) {
+	global $shortcode_tags;
+	// An embed pair holds an address, not words, so all of it goes.
+	$content = preg_replace( '/\[embed\b[^\]]*\].*?\[\/embed\]/s', ' ', $content );
+	if ( empty( $shortcode_tags ) ) {
+		return $content;
+	}
+	$names = implode( '|', array_map( 'preg_quote', array_keys( $shortcode_tags ) ) );
+	// A closing tag goes, and an opening tag becomes a space so that words stay apart.
+	$content = preg_replace( '/\[\/(?:' . $names . ')\]/', '', $content );
+	return preg_replace( '/\[(?:' . $names . ')(?![\w-])[^\]]*\]/', ' ', $content );
+}
+
 // 1. Main function to output meta tags in the <head>
 // ===================================================
 add_action( 'wp_head', 'maxsys_output_custom_meta_tags', 5 );
@@ -71,7 +91,7 @@ function maxsys_output_custom_meta_tags() {
 		// We are on a single post or page. Prioritize per-page settings.
 		$post_id    = get_the_ID();
 		$meta_title = get_post_meta( $post_id, '_maxsys_meta_title', true ) ?: get_the_title( $post_id ) . ' | ' . get_bloginfo( 'name' );
-		$meta_desc  = get_post_meta( $post_id, '_maxsys_meta_description', true ) ?: wp_trim_words( wp_strip_all_tags( strip_shortcodes( get_the_content() ) ), 55, '...' );
+		$meta_desc  = get_post_meta( $post_id, '_maxsys_meta_description', true ) ?: wp_trim_words( wp_strip_all_tags( maxsys_meta_tags_remove_shortcode_tags( get_the_content() ) ), 55, '...' );
 		$meta_image = get_post_meta( $post_id, '_maxsys_meta_image', true ) ?: ( has_post_thumbnail( $post_id ) ? get_the_post_thumbnail_url( $post_id, 'full' ) : $default_image );
 		$meta_url   = wp_get_canonical_url( $post_id );
 	}
