@@ -10,8 +10,9 @@ stores nothing about your visitors.
 
 ## Start in a few minutes
 
-1. Download the ZIP from the Code button on GitHub, upload that ZIP in WordPress under
-   Plugins, Add New, Upload Plugin, and activate it. Or copy this folder to
+1. Download `maxsys-simple-meta-tags-<version>.zip` from
+   [the latest release](https://github.com/MaxsysLab/maxsys-simple-meta-tags/releases/latest), upload it in
+   WordPress under Plugins, Add New, Upload Plugin, and activate it. Or copy this folder to
    `wp-content/plugins/maxsys-simple-meta-tags`. If you installed it by copying the folder,
    update by replacing that folder, so you do not end up with two copies.
 2. Open Settings, then Simple Meta Tags, and set the site-wide title, description and
