@@ -1,0 +1,6 @@
+{
+  "steps": [
+    { "step": "activatePlugin", "pluginPath": "maxsys-simple-meta-tags/maxsys-simple-meta-tags.php" },
+    { "step": "runPHP", "code": "<?php require '/wordpress/wp-load.php'; update_option('blogdescription', 'The site tagline');" }
+  ]
+}
